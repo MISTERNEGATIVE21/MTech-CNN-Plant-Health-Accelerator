@@ -3,7 +3,8 @@
 #============================================================================
 
 # 1. Setup cell library search paths
-set_db init_lib_search_path { . ./rtl /data/asap7/asap7sc7p5t_27/CCS_lib }
+set pdk_lib_dir [expr {[info exists ::env(PDK_LIB_DIR)] ? $::env(PDK_LIB_DIR) : "./tech_libs"}]
+set_db init_lib_search_path [list . ../../rtl/industrial_rolled $pdk_lib_dir]
 set_db library { \
     asap7sc7p5t_SEQ_RVT_TT_ccs_201020.lib \
     asap7sc7p5t_AO_RVT_TT_ccs_201020.lib \
@@ -15,9 +16,9 @@ set_db hdl_max_memory_address_range 524288
 
 # 2. Read HDL design files
 read_hdl -language sv { \
-    rtl/cnn_top_industrial.v \
-    rtl/cnn_memories.v \
-    rtl/fc1_weight_rom_industrial.v \
+    ../../rtl/industrial_rolled/cnn_top_industrial.v \
+    ../../rtl/industrial_rolled/cnn_memories.v \
+    ../../rtl/industrial_rolled/fc1_weight_rom_industrial.v \
 }
 
 # 3. Elaborate design hierarchy

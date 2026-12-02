@@ -3,16 +3,17 @@
 #============================================================================
 
 # 1. Setup search paths and cell libraries
-set search_path [concat $search_path "." "./rtl" "/home/mt24mvd18/workshop_synopsis/proj1/C-DAC_july24/ref/lib/stdcell_rvt"]
+set pdk_lib_dir [expr {[info exists ::env(PDK_LIB_DIR)] ? $::env(PDK_LIB_DIR) : "./tech_libs"}]
+set search_path [concat $search_path "." "../../rtl/industrial_rolled" $pdk_lib_dir]
 set target_library "saed32rvt_ss0p7vn40c.db"
 set link_library   [concat "*" $target_library]
 
 # 2. Read design source files
 define_design_lib WORK -path ./work
 analyze -format verilog { \
-    rtl/cnn_top_industrial.v \
-    rtl/cnn_memories.v \
-    rtl/fc1_weight_rom_industrial.v \
+    ../../rtl/industrial_rolled/cnn_top_industrial.v \
+    ../../rtl/industrial_rolled/cnn_memories.v \
+    ../../rtl/industrial_rolled/fc1_weight_rom_industrial.v \
 }
 
 # 3. Elaborate design

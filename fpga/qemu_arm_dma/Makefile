@@ -206,7 +206,7 @@ verilog: $(VVP)
 
 $(VVP): $(V_SRCS) | $(BUILD_DIR)
 	@echo "[IVERILOG] Compiling Verilog sources..."
-	$(IVERILOG) -o $@ $(V_SRCS)
+	$(IVERILOG) -g2012 -o $@ $(V_SRCS)
 
 # Run weight preload script
 .PHONY: weights

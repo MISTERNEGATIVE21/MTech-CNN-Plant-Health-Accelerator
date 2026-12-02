@@ -3,7 +3,8 @@
 #============================================================================
 
 # 1. Setup cell library search paths
-set_db init_lib_search_path { . ../../rtl/behavioral_unrolled /home/mt24mvd18/workshop_synopsis/proj1/C-DAC_july24/ref/lib/stdcell_rvt }
+set pdk_lib_dir [expr {[info exists ::env(PDK_LIB_DIR)] ? $::env(PDK_LIB_DIR) : "./tech_libs"}]
+set_db init_lib_search_path [list . ../../rtl/behavioral_unrolled $pdk_lib_dir]
 set_db library { SAED_32rvt_tt0p78vn40c.lib }
 set_db hdl_max_memory_address_range 524288
 set_db hdl_max_loop_limit 65536

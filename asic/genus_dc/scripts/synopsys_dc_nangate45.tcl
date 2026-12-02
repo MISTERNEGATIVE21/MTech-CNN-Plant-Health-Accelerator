@@ -3,20 +3,21 @@
 #============================================================================
 
 # 1. Compile Liberty file to Synopsys DB format
-read_lib /data/Cadence/FOUNDRY/digital/45nm/NangateOpenCellLibrary_v1.00_20080225/liberty/FreePDK45_lib_v1.0_typical.lib
+set pdk_lib_dir [expr {[info exists ::env(PDK_LIB_DIR)] ? $::env(PDK_LIB_DIR) : "./tech_libs"}]
+read_lib "${pdk_lib_dir}/FreePDK45_lib_v1.0_typical.lib"
 write_lib NangateOpenCellLibrary -format db -output ./NangateOpenCellLibrary_typical.db
 
 # 2. Setup search paths and cell libraries
-set search_path [concat $search_path "." "./rtl"]
+set search_path [concat $search_path "." "../../rtl/industrial_rolled" $pdk_lib_dir]
 set target_library "./NangateOpenCellLibrary_typical.db"
 set link_library   [concat "*" $target_library]
 
 # 3. Read design source files
 define_design_lib WORK -path ./work
 analyze -format verilog { \
-    rtl/cnn_top_industrial.v \
-    rtl/cnn_memories.v \
-    rtl/fc1_weight_rom_industrial.v \
+    ../../rtl/industrial_rolled/cnn_top_industrial.v \
+    ../../rtl/industrial_rolled/cnn_memories.v \
+    ../../rtl/industrial_rolled/fc1_weight_rom_industrial.v \
 }
 
 # 4. Elaborate design

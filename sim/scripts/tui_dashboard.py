@@ -200,17 +200,17 @@ class TUIDashboard:
 
     def run_yosys_synth_asic(self, stdscr):
         # Run Yosys generic synthesis inside the container via osic wrapper
-        cmd = ["osic", "yosys", "-s", "/foss/designs/asic/synth_generic.ys"]
-        self.execute_command_fullscreen(stdscr, cmd)
+        cmd = ["osic", "yosys", "-s", "/foss/designs/asic/openroad/synth_generic.ys"]
+        self.execute_command_fullscreen(stdscr, cmd, cwd=self.proj_dir)
 
     def run_asic_flow(self, stdscr):
         # Run full ASIC design flow inside the container via osic wrapper
-        cmd = ["osic", "python3", "/foss/designs/asic/run_asic_flow.py"]
-        self.execute_command_fullscreen(stdscr, cmd)
+        cmd = ["osic", "python3", "/foss/designs/asic/openroad/run_asic_flow.py"]
+        self.execute_command_fullscreen(stdscr, cmd, cwd=os.path.join(self.proj_dir, "asic", "openroad"))
 
     def open_klayout(self, stdscr):
         # Open layout in KLayout via detached osic wrapper
-        cmd = ["osic", "-d", "klayout", "/foss/designs/asic/cnn_asic_top.gds"]
+        cmd = ["osic", "-d", "klayout", "/foss/designs/asic/openroad/cnn_asic_top.gds"]
         # Launch detached in background so TUI remains active
         try:
             subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

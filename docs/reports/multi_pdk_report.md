@@ -47,15 +47,15 @@ You can visually inspect the layout geometries for any of the PDK runs by execut
 
 ### For SkyWater 130nm
 ```bash
-osic -d klayout /foss/designs/asic/gds_outputs/skywater130_cnn.gds
+osic -d klayout /foss/designs/asic/openroad/gds_outputs/skywater130_cnn.gds
 ```
 
 ### For GlobalFoundries 180nm
 ```bash
-osic -d klayout /foss/designs/asic/gds_outputs/gf180_cnn.gds
+osic -d klayout /foss/designs/asic/openroad/gds_outputs/gf180_cnn.gds
 ```
 
 ### For IHP 130nm
 ```bash
-osic -d klayout /foss/designs/asic/gds_outputs/ihp130_cnn.gds
+osic -d klayout /foss/designs/asic/openroad/gds_outputs/ihp130_cnn.gds
 ```
