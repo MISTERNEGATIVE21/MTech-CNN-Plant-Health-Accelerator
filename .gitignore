@@ -1,0 +1,55 @@
+# Local archive & superpowers scratch
+_local_archive/
+.superpowers/
+
+# Secrets, credentials, and private remote helper scripts
+**/secrets/
+*secrets.sh
+*run_remote_synth*.sh
+*run_sim_industrial_commercial.sh
+
+# Python environments & caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Oversized waveforms, archives, & temp office files
+*.vcd
+*.zip
+*.tar.gz
+~$*
+*.swp
+*.swo
+
+# Verilator / Icarus / Vivado / Synopsys / Cadence tool scratch & logs
+obj_dir/
+*.mr
+*.pvl
+*.syn
+alib-52/
+fv/
+work/
+default.svf
+*.tstamp
+*.pb
+*.log
+!sim/results/simulation_output.log
+!sim/industrial_tb/logs/vcs_simulation.log
+!sim/industrial_tb/logs/xcelium_simulation.log
+
+# Vivado project caches
+*.cache/
+*.sim/
+*.hw/
+*.ip_user_files/
+.Xil/
+
+# Compiled simulator binaries
+sim/build/cnn_sim
+sim/results/cnn_verilator_sim
+fpga/build/sim/tb_*
+fpga/build/sim/cnn_*
+*.o
+*.a
