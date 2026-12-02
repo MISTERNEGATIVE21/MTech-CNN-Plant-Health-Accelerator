@@ -57,3 +57,4 @@ sim/build/
 sim/industrial_tb/build/
 sim/vl_build/
 fpga/build/
+edge_ai_uno_q/uploads/

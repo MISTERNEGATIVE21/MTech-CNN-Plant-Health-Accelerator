@@ -1,0 +1,9 @@
+# Build the Docker image
+docker build -t uno-q-edge-ai .
+
+# Run the default application (Web UI)
+docker run --device /dev/video0:/dev/video0 -p 5000:5000 uno-q-edge-ai
+
+# Run the Headless Camera Feed Script
+# This overrides the default CMD to run the new script
+docker run --device /dev/video0:/dev/video0 -it uno-q-edge-ai python src/camera_feed.py
