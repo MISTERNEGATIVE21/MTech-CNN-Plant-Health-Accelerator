@@ -1,0 +1,47 @@
+============================================================
+CNN PLANT HEALTH DETECTOR - ASIC IMPLEMENTATION REPORT
+============================================================
+
+Design: cnn_asic_top
+Technology: SkyWater 130nm HD (High Density)
+Die Size: 500.0 x 500.0 um
+Core Size: 460.0 x 460.0 um
+Core Utilization: ~40%
+
+--- Synthesis Results (Yosys 0.64) ---
+Total cells: 528
+  AND gates:     113
+  NAND gates:     70
+  DFF (flip-flop): 72
+  DFFE (enable FF): 42
+  MUX:            34
+  OR gates:       23
+  NOR gates:      19
+  NOT (inv):      13
+  XOR gates:      15
+  XNOR gates:     16
+  Other:          54
+
+Wire bits: 627
+Public wires: 25
+
+--- Architecture ---
+Input: 4x4x3 RGB image (48 pixels, 16-bit)
+Conv1: 3->4 channels, 3x3 kernel, pad=1, stride=1
+ReLU + MaxPool: 2x2
+FC1: 16->8 neurons
+FC2: 8->2 neurons
+Output: 2-class (healthy/unhealthy) + argmax
+Clock Target: 50 MHz
+
+--- Physical Design ---
+Standard cell height: 2.7 um
+I/O Pads: 14 (5 top + 5 bottom + 2 left + 2 right)
+Power: VDD/VSS ring + grid
+Metal layers: Metal1 (power grid) + Metal2 (signal)
+
+--- Output Files ---
+RTL source: asic/rtl/cnn_asic_top.v
+Gate netlist: asic/cnn_asic_top_netlist.v
+GDS2 layout: asic/cnn_accelerator.gds
+SDC constraints: asic/cnn_asic_top.sdc

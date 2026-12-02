@@ -1,0 +1,13 @@
+Error: Cannot read file './NangateOpenCellLibrary_typical.db'. (UID-58)
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : cnn_top_industrial
+Version: V-2023.12-SP4
+Date   : Mon May 25 09:45:20 2026
+****************************************
+
+This design has no violated constraints.
+
+1

@@ -1,0 +1,58 @@
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : cnn_top_industrial
+Version: V-2023.12-SP4
+Date   : Mon May 25 09:57:27 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed32rvt_ss0p7vn40c (File: /home/mt24mvd18/workshop_synopsis/proj1/C-DAC_july24/ref/lib/stdcell_rvt/saed32rvt_ss0p7vn40c.db)
+
+
+Operating Conditions: ss0p7vn40c   Library: saed32rvt_ss0p7vn40c
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+cnn_top_industrial     8000              saed32rvt_ss0p7vn40c
+
+
+Global Operating Voltage = 0.7  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  =  38.6562 uW   (94%)
+  Net Switching Power  =   2.5794 uW    (6%)
+                         ---------
+Total Dynamic Power    =  41.2356 uW  (100%)
+
+Cell Leakage Power     = 553.6553 nW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.1890            0.0000            0.1890  (   0.45%)
+clock_network     38.4465            2.2605        5.1127e+04           40.7581  (  97.53%)  i
+register       6.1066e-02        2.8728e-02        4.6997e+05            0.5598  (   1.34%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational      0.1486            0.1011        3.2562e+04            0.2823  (   0.68%)
+--------------------------------------------------------------------------------------------------
+Total             38.6562 uW         2.5794 uW     5.5366e+05 pW        41.7892 uW
+1

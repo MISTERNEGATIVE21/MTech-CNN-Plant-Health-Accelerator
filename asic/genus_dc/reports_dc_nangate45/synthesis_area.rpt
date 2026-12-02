@@ -1,0 +1,70 @@
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Error: Could not read the following target libraries:
+./NangateOpenCellLibrary_typical.db 
+ (UIO-3)
+Information: Checking out the license 'DesignWare'. (SEC-104)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file './NangateOpenCellLibrary_typical.db'. (UID-3)
+ 
+****************************************
+Report : area
+Design : cnn_top_industrial
+Version: V-2023.12-SP4
+Date   : Mon May 25 09:45:19 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'cnn_top_industrial' contains 2 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    gtech (File: /data/Akash/Synopsys/Design_Compiler/syn/V-2023.12-SP4/libraries/syn/gtech.db)
+
+Number of ports:                         8700
+Number of nets:                         17224
+Number of cells:                         7113
+Number of combinational cells:           5330
+Number of sequential cells:              1374
+Number of macros/black boxes:               0
+Number of buf/inv:                        538
+Number of references:                      96
+
+Combinational area:                  0.000000
+Buf/Inv area:                        0.000000
+Noncombinational area:               0.000000
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                     0.000000
+Total area:                 undefined
+
+Information: This design contains unmapped logic. (RPT-7)
+1

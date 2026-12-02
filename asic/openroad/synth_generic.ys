@@ -1,0 +1,14 @@
+read_verilog rtl/asic_demo_4x4/cnn_asic_top.v
+hierarchy -top cnn_asic_top
+proc
+opt
+wreduce
+share
+opt
+fsm
+opt
+memory -nomap
+opt
+synth -top cnn_asic_top
+opt_clean -purge
+stat

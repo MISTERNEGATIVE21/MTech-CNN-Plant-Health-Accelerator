@@ -1,0 +1,52 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : cnn_top_industrial
+Version: V-2023.12-SP4
+Date   : Mon May 25 02:58:57 2026
+****************************************
+
+Operating Conditions: tt0p78vn40c   Library: saed32rvt_tt0p78vn40c
+Wire Load Model Mode: enclosed
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: fc2_out_reg[1][0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  cnn_top_industrial 8000                  saed32rvt_tt0p78vn40c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     5.00       5.00 r
+  rst_n (in)                               0.00       5.00 r
+  U723/Y (INVX1_RVT)                       0.14       5.14 f
+  U1457/Y (NOR3X0_RVT)                     0.15       5.28 r
+  U1458/Y (NAND4X0_RVT)                    0.32       5.61 f
+  U721/Y (INVX2_RVT)                       0.37       5.98 r
+  U1622/Y (INVX0_RVT)                      0.26       6.24 f
+  U1459/Y (AO22X1_RVT)                     0.18       6.42 f
+  fc2_out_reg[1][0]/D (DFFX1_RVT)          0.01       6.43 f
+  data arrival time                                   6.43
+
+  clock clk (rise edge)                   20.00      20.00
+  clock network delay (ideal)              0.00      20.00
+  fc2_out_reg[1][0]/CLK (DFFX1_RVT)        0.00      20.00 r
+  library setup time                      -0.10      19.90
+  data required time                                 19.90
+  -----------------------------------------------------------
+  data required time                                 19.90
+  data arrival time                                  -6.43
+  -----------------------------------------------------------
+  slack (MET)                                        13.47
+
+
+1

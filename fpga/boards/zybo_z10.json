@@ -1,0 +1,45 @@
+{
+    "board_name": "Zybo Z10",
+    "fpga_part": "xc7z010-1clg400c",
+    "fpga_family": "zynq",
+    "sys_clk_mhz": 125,
+    "top_module": "cnn_zybo_z10_top",
+    "xdc_file": "constraints/zybo_z10.xdc",
+    "rtl_files": [
+        "rtl/cnn_zybo_z10_top.v",
+        "rtl/cnn_fpga_top.v"
+    ],
+    "mem_files": [
+        "conv1_weights.mem",
+        "conv1_biases.mem",
+        "conv2_weights.mem",
+        "conv2_biases.mem",
+        "fc1_weights.mem",
+        "fc1_biases.mem",
+        "fc2_weights.mem",
+        "fc2_biases.mem",
+        "sigmoid_lut.mem"
+    ],
+    "led_mapping": {
+        "healthy": "led_result = 4'b0010 (2 LEDs: LD2 on)",
+        "unhealthy": "led_result = 4'b0001 (1 LED: LD1 on)",
+        "error": "led_result = 4'b1111 (4 LEDs: all on)",
+        "idle": "led_result = 4'b0000 (all off)"
+    },
+    "pin_map": {
+        "sys_clk": "H16",
+        "btn_reset": "G15",
+        "btn_start": "P15",
+        "uart_rx": "Y6",
+        "uart_tx": "T10",
+        "led_status": "M14",
+        "led_result_0": "M15",
+        "led_result_1": "G14",
+        "led_result_2": "D18",
+        "led_result_3": "P16",
+        "led_conf_0": "K15",
+        "led_conf_1": "J15",
+        "led_conf_2": "N16",
+        "led_conf_3": "L14"
+    }
+}

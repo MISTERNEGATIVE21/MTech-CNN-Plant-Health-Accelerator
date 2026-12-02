@@ -1,0 +1,142 @@
+[CNN] Weights loaded from .mem files
+[CNN]   Conv1: 216 weights, 8 biases
+[CNN]   Conv2: 1152 weights, 16 biases
+[CNN]   FC1:   262144 weights, 64 biases
+[CNN]   FC2:   128 weights, 2 biases
+[CNN]   Conv1 weight[0] = 0xf5 (signed=-11)
+[CNN]   Conv1 weight[1] = 0xdd (signed=-35)
+[CNN]   FC2 weight[0]   = 0x01 (signed=1)
+[CNN]   FC2 bias[0]     = 0x0008 (signed=8)
+[CNN]   FC2 bias[1]     = 0xfff8 (signed=-8)
+============================================================
+[TB] Zybo Z10 FPGA Top Module Testbench
+[TB] CNN Plant Health Detection Accelerator
+[TB] Clock: 125 MHz | Image: 64x64x3 | Classes: 2
+============================================================
+
+========================================================
+[TB] Test 0:                                                                                                 ../sim_data/test_unhealthy_0.txt (expected class 1)
+========================================================
+[TB] Loaded 12288 pixels from ../sim_data/test_unhealthy_0.txt
+[CNN] Inference started - loading pixels...
+[CNN] All 12288 pixels loaded. Starting Conv1...
+[CNN] Computing Conv1 (3->8, 3x3)...
+[CNN] Conv1 done. Sample: conv1_out[0]=-300, conv1_out[100]=-375
+[CNN] Computing ReLU1 + MaxPool1 (2x2)...
+[CNN] ReLU1+Pool1 done. pool1_out[0]=0
+[CNN] Computing Conv2 (8->16, 3x3)...
+[CNN] Conv2 done. Sample: conv2_out[0]=-130
+[CNN] Computing ReLU2 + MaxPool2 (2x2)...
+[CNN] ReLU2+Pool2 done. pool2_out[0]=0
+[CNN] Computing FC1 (4096->64)...
+[CNN] FC1 done. fc1_out[0]=-1302, fc1_out[1]=-1121
+[CNN] Computing ReLU3...
+[CNN] Computing FC2 (64->2)...
+[CNN] FC2 done.
+[CNN]   Score[0] (Healthy)   = -1115
+[CNN]   Score[1] (Unhealthy) = 1003
+[CNN] Prediction: Unhealthy (class 1)
+[CNN] Inference complete!
+[TB]   Result: Unhealthy (class 1) in 12314 cycles
+[TB]   Score[0] (Healthy):   -1115
+[TB]   Score[1] (Unhealthy): 1003
+[TB]   Predicted class reg:  1
+[TB]   PASS
+
+========================================================
+[TB] Test 1:                                                                                                   ../sim_data/test_healthy_0.txt (expected class 0)
+========================================================
+[TB] Loaded 12288 pixels from ../sim_data/test_healthy_0.txt
+[CNN] Inference started - loading pixels...
+[CNN] All 12288 pixels loaded. Starting Conv1...
+[CNN] Computing Conv1 (3->8, 3x3)...
+[CNN] Conv1 done. Sample: conv1_out[0]=-300, conv1_out[100]=-183
+[CNN] Computing ReLU1 + MaxPool1 (2x2)...
+[CNN] ReLU1+Pool1 done. pool1_out[0]=0
+[CNN] Computing Conv2 (8->16, 3x3)...
+[CNN] Conv2 done. Sample: conv2_out[0]=-130
+[CNN] Computing ReLU2 + MaxPool2 (2x2)...
+[CNN] ReLU2+Pool2 done. pool2_out[0]=0
+[CNN] Computing FC1 (4096->64)...
+[CNN] FC1 done. fc1_out[0]=-492, fc1_out[1]=-1955
+[CNN] Computing ReLU3...
+[CNN] Computing FC2 (64->2)...
+[CNN] FC2 done.
+[CNN]   Score[0] (Healthy)   = 622
+[CNN]   Score[1] (Unhealthy) = 325
+[CNN] Prediction: Healthy (class 0)
+[CNN] Inference complete!
+[TB]   Result: Healthy (class 0) in 12314 cycles
+[TB]   Score[0] (Healthy):   622
+[TB]   Score[1] (Unhealthy): 325
+[TB]   Predicted class reg:  0
+[TB]   PASS
+
+========================================================
+[TB] Test 2:                                                                                                 ../sim_data/test_unhealthy_1.txt (expected class 1)
+========================================================
+[TB] Loaded 12288 pixels from ../sim_data/test_unhealthy_1.txt
+[CNN] Inference started - loading pixels...
+[CNN] All 12288 pixels loaded. Starting Conv1...
+[CNN] Computing Conv1 (3->8, 3x3)...
+[CNN] Conv1 done. Sample: conv1_out[0]=-300, conv1_out[100]=-383
+[CNN] Computing ReLU1 + MaxPool1 (2x2)...
+[CNN] ReLU1+Pool1 done. pool1_out[0]=0
+[CNN] Computing Conv2 (8->16, 3x3)...
+[CNN] Conv2 done. Sample: conv2_out[0]=-130
+[CNN] Computing ReLU2 + MaxPool2 (2x2)...
+[CNN] ReLU2+Pool2 done. pool2_out[0]=0
+[CNN] Computing FC1 (4096->64)...
+[CNN] FC1 done. fc1_out[0]=-1704, fc1_out[1]=-1210
+[CNN] Computing ReLU3...
+[CNN] Computing FC2 (64->2)...
+[CNN] FC2 done.
+[CNN]   Score[0] (Healthy)   = -1113
+[CNN]   Score[1] (Unhealthy) = 1053
+[CNN] Prediction: Unhealthy (class 1)
+[CNN] Inference complete!
+[TB]   Result: Unhealthy (class 1) in 12314 cycles
+[TB]   Score[0] (Healthy):   -1113
+[TB]   Score[1] (Unhealthy): 1053
+[TB]   Predicted class reg:  1
+[TB]   PASS
+
+========================================================
+[TB] Test 3:                                                                                                   ../sim_data/test_healthy_1.txt (expected class 0)
+========================================================
+[TB] Loaded 12288 pixels from ../sim_data/test_healthy_1.txt
+[CNN] Inference started - loading pixels...
+[CNN] All 12288 pixels loaded. Starting Conv1...
+[CNN] Computing Conv1 (3->8, 3x3)...
+[CNN] Conv1 done. Sample: conv1_out[0]=-300, conv1_out[100]=60
+[CNN] Computing ReLU1 + MaxPool1 (2x2)...
+[CNN] ReLU1+Pool1 done. pool1_out[0]=0
+[CNN] Computing Conv2 (8->16, 3x3)...
+[CNN] Conv2 done. Sample: conv2_out[0]=-130
+[CNN] Computing ReLU2 + MaxPool2 (2x2)...
+[CNN] ReLU2+Pool2 done. pool2_out[0]=0
+[CNN] Computing FC1 (4096->64)...
+[CNN] FC1 done. fc1_out[0]=-42, fc1_out[1]=-2154
+[CNN] Computing ReLU3...
+[CNN] Computing FC2 (64->2)...
+[CNN] FC2 done.
+[CNN]   Score[0] (Healthy)   = 128
+[CNN]   Score[1] (Unhealthy) = 1458
+[CNN] Prediction: Unhealthy (class 1)
+[CNN] Inference complete!
+[TB]   Result: Unhealthy (class 1) in 12314 cycles
+[TB]   Score[0] (Healthy):   128
+[TB]   Score[1] (Unhealthy): 1458
+[TB]   Predicted class reg:  1
+[TB]   FAIL (expected 0, got 1)
+
+============================================================
+[TB] ZYBO TEST SUMMARY
+============================================================
+  Test 0: expected=1 got=1 -> PASS
+  Test 1: expected=0 got=0 -> PASS
+  Test 2: expected=1 got=1 -> PASS
+  Test 3: expected=0 got=1 -> FAIL
+------------------------------------------------------------
+[TB] Total: 3/4 passed (75.0%)
+============================================================
