@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNN Accelerator for Plant Health Detection | Edge AI, FPGA &amp; Multi-PDK ASIC</title>
+  <meta name="description" content="M.Tech Thesis by Rajarshi Mondal (MT24MVD018, VNIT Nagpur): CNN Plant Health Accelerator across Arduino UNO Q Edge AI, Zynq FPGA, and 7-PDK ASIC (7nm-180nm)." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand"><span class="brand-dot"></span> CNN Plant Health Accelerator</div>
+      <nav class="nav-links">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#architecture">RTL &amp; Edge</a>
+        <a href="#ppa">PPA Explorer</a>
+        <a href="#verification">Verification</a>
+        <a href="#layouts">Silicon Layouts</a>
+        <a href="#edge-ai">Edge AI</a>
+        <a href="#downloads">Thesis &amp; Docs</a>
+      </nav>
+      <button id="theme-toggle" class="btn" type="button">Light Mode</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">VNIT Nagpur &bull; Centre for VLSI &amp; Nanotechnology &bull; M.Tech Thesis 2026</span>
+        <h1>Design &amp; Multi-PDK Implementation of a CNN Accelerator for Plant Health Detection</h1>
+        <p class="hero-sub">
+          An end-to-end hardware&ndash;software co-design study spanning quantized LiteRT Edge AI containers on Arduino UNO Q,
+          Zynq-7000 FPGA prototyping with AXI DMA co-simulation, cycle-accurate Q7.8 RTL verification, and RTL-to-GDSII physical
+          implementation across seven silicon process nodes (7nm&ndash;180nm).
+        </p>
+        <div class="hero-meta">
+          <strong>Author:</strong> Rajarshi Mondal (<code>MT24MVD018</code>) &nbsp;|&nbsp;
+          <strong>Supervisor:</strong> Prof. Sanjay B. Dhok
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#ppa">Explore Multi-PDK PPA</a>
+          <a class="btn" href="thesis/Rajarshi_Mondal_MT24MVD018_final.pdf">Final Thesis (PDF)</a>
+          <a class="btn" href="presentations/Rajarshi_Mondal_MT24MVD18.pdf">Defense Slides (PDF)</a>
+          <a class="btn" href="https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Accelerator">GitHub Repository</a>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-value">7 PDKs</div>
+            <div class="kpi-label">ASAP7 7nm, SAED 32nm, Nangate 45nm, TSMC 180nm, Sky130, IHP130, GF180</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">100% Match</div>
+            <div class="kpi-label">Bit-exact scoreboard across Python Q7.8, Verilator, Icarus, VCS &amp; Xcelium</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">140&times; Area</div>
+            <div class="kpi-label">Scaling from TSMC 180nm (25,293 um&sup2;) to ASAP7 7nm (181.48 um&sup2;)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">9 Models</div>
+            <div class="kpi-label">Float32 &amp; INT8 TFLite models packaged in Docker for Arduino UNO Q</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <div class="container">
+        <h2 class="section-title">End-to-End Hardware &amp; Software Flow</h2>
+        <p class="section-desc">
+          From plant leaf image acquisition and quantization-aware training down to FPGA bitstreams, bare-metal ARM DMA drivers, and GDSII silicon masks.
+        </p>
+        <div class="pipeline">
+          <div class="pipe-node">
+            <div class="pipe-step">STAGE 01 &bull; DATASET &amp; QAT</div>
+            <h3>64&times;64&times;3 Fixed-Point CNN</h3>
+            <p>Conv1(3&rarr;8) &rarr; ReLU &rarr; Pool &rarr; Conv2(8&rarr;16) &rarr; ReLU &rarr; Pool &rarr; FC1(4096&rarr;64) &rarr; FC2(64&rarr;2). Q0.7 weights (263,642) &amp; Q7.8 activations; 89.29% QAT accuracy.</p>
+          </div>
+          <div class="pipe-node">
+            <div class="pipe-step">STAGE 02 &bull; EDGE CONTAINER</div>
+            <h3>Arduino UNO Q + LiteRT</h3>
+            <p>Single-stage <code>python:3.10-slim</code> Docker image running Flask Web UI, headless USB camera feed, and 9 quantized/float TFLite networks.</p>
+          </div>
+          <div class="pipe-node">
+            <div class="pipe-step">STAGE 03 &bull; FPGA &amp; SOC</div>
+            <h3>Zybo Z10, ZedBoard &amp; QEMU</h3>
+            <p>Xilinx Zynq wrappers with 115200-baud UART pixel loader, onboard LED confidence bar, and QEMU <code>xilinx-zynq-a9</code> AXI DMA firmware.</p>
+          </div>
+          <div class="pipe-node">
+            <div class="pipe-step">STAGE 04 &bull; MULTI-PDK ASIC</div>
+            <h3>OpenROAD, Genus &amp; DC</h3>
+            <p>Sequential rolled FSM reduces 2.3M combinational multipliers to a single shared MAC + Block ROM, achieving clean 50 MHz timing and GDSII streamout.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <h2 class="section-title">Architecture Explorer</h2>
+        <p class="section-desc">
+          Compare each implementation tier in this repository, including why the sequential rolled datapath solved the 166.5 GB OOM bottleneck of the unrolled model.
+        </p>
+        <div class="tabs">
+          <button class="tab-btn active" type="button" data-arch="industrial">Rolled Industrial (ASIC)</button>
+          <button class="tab-btn" type="button" data-arch="synthesizable">Yosys Rolled (429 Cells)</button>
+          <button class="tab-btn" type="button" data-arch="behavioral">Unrolled Behavioral (OOM Case)</button>
+          <button class="tab-btn" type="button" data-arch="asic4x4">4&times;4 OpenROAD GDSII Demo</button>
+          <button class="tab-btn" type="button" data-arch="fpga">FPGA + QEMU ARM DMA</button>
+          <button class="tab-btn" type="button" data-arch="edge">Edge AI UNO Q</button>
+        </div>
+        <div id="arch-panel" class="panel"></div>
+      </div>
+    </section>
+
+    <section id="ppa">
+      <div class="container">
+        <h2 class="section-title">Interactive Multi-PDK PPA Explorer</h2>
+        <p class="section-desc">
+          Switch between industrial Cadence Genus synthesis across 4 nodes, SAED 32nm multi-corner PVT analysis (Genus vs. Synopsys DC), and OpenROAD physical layout metrics.
+        </p>
+        <div class="tabs">
+          <button class="tab-btn active" type="button" data-dataset="genus_pdk">Genus 4-PDK (7nm&ndash;180nm)</button>
+          <button class="tab-btn" type="button" data-dataset="saed_pvt">SAED 32nm PVT Corners</button>
+          <button class="tab-btn" type="button" data-dataset="openroad">OpenROAD 3-PDK GDSII</button>
+        </div>
+        <div id="metric-tabs" class="tabs"></div>
+        <div class="panel">
+          <div id="ppa-chart" class="chart-box"></div>
+          <div id="ppa-table" class="table-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="verification">
+      <div class="container">
+        <h2 class="section-title">Cross-Engine &amp; Commercial Verification</h2>
+        <p class="section-desc">
+          Functional correctness was verified bit-for-bit across open-source and commercial EDA simulators before physical implementation.
+        </p>
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Simulator / Engine</th>
+                <th>RTL Target</th>
+                <th>Test Scope</th>
+                <th>Verified Outcome</th>
+                <th>Artifact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Python Q7.8 Reference</td>
+                <td class="mono">python_reference_sim_fixed.py</td>
+                <td>8 core plant images</td>
+                <td class="mono">8/8 (100% pass)</td>
+                <td><code>sim/results/python_reference_results.json</code></td>
+              </tr>
+              <tr>
+                <td>Verilator vs. Icarus vs. Python</td>
+                <td class="mono">cnn_top_vl.v / cnn_top.v</td>
+                <td>6-image cross-engine matrix</td>
+                <td class="mono">100% bit-identical scores (5/6 = 83.3%)</td>
+                <td><a href="reports/cross_engine_validation.txt">cross_engine_validation.txt</a></td>
+              </tr>
+              <tr>
+                <td>Verilator 5.044 Native C++</td>
+                <td class="mono">cnn_top_vl.v</td>
+                <td>40-image batch (20H + 20U)</td>
+                <td class="mono">32/40 (80.0% acc, 95% recall, 0.826 F1)</td>
+                <td><code>sim/results/verilator_results_20260524_173104.json</code></td>
+              </tr>
+              <tr>
+                <td>Synopsys VCS U-2023.03-SP2</td>
+                <td class="mono">cnn_top_industrial.v</td>
+                <td>Healthy + Unhealthy scoreboard</td>
+                <td class="mono">2/2 PASS (100% bit-level match)</td>
+                <td><code>sim/industrial_tb/logs/vcs_simulation.log</code></td>
+              </tr>
+              <tr>
+                <td>Cadence Xcelium 20.09-s012</td>
+                <td class="mono">cnn_top_industrial.v</td>
+                <td>Healthy + Unhealthy scoreboard</td>
+                <td class="mono">2/2 PASS (100% bit-level match)</td>
+                <td><code>sim/industrial_tb/logs/xcelium_simulation.log</code></td>
+              </tr>
+              <tr>
+                <td>Zybo Z10 FPGA Wrapper</td>
+                <td class="mono">cnn_zybo_z10_top.v</td>
+                <td>4-image hardware testbench</td>
+                <td class="mono">3/4 (75.0%) + Idle LED check PASS</td>
+                <td><code>fpga/logs/zybo_sim_log.txt</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="layouts">
+      <div class="container">
+        <h2 class="section-title">Silicon Layout Gallery (GDSII)</h2>
+        <p class="section-desc">
+          Click any die/layout capture to inspect full-resolution KLayout OpenROAD exports and the remote Synopsys IC Compiler II (ICCII) snapshot.
+        </p>
+        <div class="gallery-grid">
+          <div class="gallery-card" data-src="assets/img/skywater130_cnn.png" data-caption="SkyWater 130nm (sky130hd) — 499 synth / 824 total cells, 3,688 vias, 21,785.80 um2 (1.00x baseline)">
+            <img src="assets/img/skywater130_cnn.png" alt="SkyWater 130nm GDSII Layout" />
+            <div class="gallery-meta">
+              <h4>SkyWater 130nm (sky130hd)</h4>
+              <p>21,785.80 um&sup2; (~147&times;147 um) &bull; 3,688 vias</p>
+            </div>
+          </div>
+          <div class="gallery-card" data-src="assets/img/ihp130_cnn.png" data-caption="IHP 130nm (sg13g2) — 553 synth / 659 total cells, 3,556 vias, 40,691.00 um2 (1.87x)">
+            <img src="assets/img/ihp130_cnn.png" alt="IHP 130nm GDSII Layout" />
+            <div class="gallery-meta">
+              <h4>IHP 130nm (sg13g2)</h4>
+              <p>40,691.00 um&sup2; (~202&times;202 um) &bull; 3,556 vias</p>
+            </div>
+          </div>
+          <div class="gallery-card" data-src="assets/img/gf180_cnn.png" data-caption="GlobalFoundries 180nm (gf180mcu) — 552 synth / 954 total cells, 3,077 vias, 85,764.10 um2 (3.94x)">
+            <img src="assets/img/gf180_cnn.png" alt="GlobalFoundries 180nm GDSII Layout" />
+            <div class="gallery-meta">
+              <h4>GlobalFoundries 180nm (gf180mcu)</h4>
+              <p>85,764.10 um&sup2; (~293&times;293 um) &bull; 3,077 vias</p>
+            </div>
+          </div>
+          <div class="gallery-card" data-src="assets/img/cnn_accelerator_layout.png" data-caption="SkyWater 130nm Full-Die 500x500 um Layout with I/O Ring &amp; Power Grid (cnn_asic_top)">
+            <img src="assets/img/cnn_accelerator_layout.png" alt="500x500um ASIC Layout" />
+            <div class="gallery-meta">
+              <h4>SkyWater 130nm Die &amp; Pad Ring</h4>
+              <p>500&times;500 um die &bull; 14 I/O pads &bull; VDD/VSS grid</p>
+            </div>
+          </div>
+          <div class="gallery-card" data-src="assets/img/mysoc_gds2.jpg" data-caption="Synopsys IC Compiler II (ICCII) Physical Placement &amp; Routing Snapshot (mysoc_gds2)">
+            <img src="assets/img/mysoc_gds2.jpg" alt="Synopsys ICCII Layout Snapshot" />
+            <div class="gallery-meta">
+              <h4>Synopsys ICCII Layout Snapshot</h4>
+              <p>Remote commercial P&amp;R database visual export</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="edge-ai">
+      <div class="container">
+        <h2 class="section-title">Edge AI Model Zoo (Arduino UNO Q + LiteRT)</h2>
+        <p class="section-desc">
+          Nine TensorFlow Lite models evaluated in <code>edge_ai_uno_q/</code> across Float32 and INT8 post-training quantization, served through a Flask Web UI and headless OpenCV camera loop.
+        </p>
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Architecture</th>
+                <th>Float32 Model</th>
+                <th>Float32 Size</th>
+                <th>INT8 Model</th>
+                <th>INT8 Size</th>
+                <th>Compression</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>VGG16</strong></td>
+                <td class="mono">vgg16_model.tflite</td>
+                <td class="mono">56.6 MiB</td>
+                <td class="mono">vgg16_model_int8.tflite</td>
+                <td class="mono">14.3 MiB</td>
+                <td class="mono">3.97&times;</td>
+              </tr>
+              <tr>
+                <td><strong>Custom CNN</strong></td>
+                <td class="mono">custom_cnn_model.tflite</td>
+                <td class="mono">16.4 MiB</td>
+                <td class="mono">&mdash;</td>
+                <td class="mono">&mdash;</td>
+                <td class="mono">&mdash;</td>
+              </tr>
+              <tr>
+                <td><strong>MobileNetV2</strong></td>
+                <td class="mono">mobilenetv2_model.tflite</td>
+                <td class="mono">9.0 MiB</td>
+                <td class="mono">mobilenetv2_model_int8.tflite</td>
+                <td class="mono">2.7 MiB</td>
+                <td class="mono">3.36&times;</td>
+              </tr>
+              <tr>
+                <td><strong>ESP32 QNN</strong></td>
+                <td class="mono">esp32_qnn_model.tflite</td>
+                <td class="mono">312.4 KiB</td>
+                <td class="mono">esp32_qnn_model_int8.tflite</td>
+                <td class="mono">129.3 KiB</td>
+                <td class="mono">2.42&times;</td>
+              </tr>
+              <tr>
+                <td><strong>GhostNet-Lite</strong></td>
+                <td class="mono">ghostnet_lite_model.tflite</td>
+                <td class="mono">21.2 KiB</td>
+                <td class="mono">ghostnet_lite_model_int8.tflite</td>
+                <td class="mono">16.0 KiB</td>
+                <td class="mono">1.32&times;</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <div class="container">
+        <h2 class="section-title">Thesis, Presentations &amp; Technical Reports</h2>
+        <p class="section-desc">
+          Direct links to all dissertation documents, defense slides, and synthesis/verification reports archived in <code>docs/</code>.
+        </p>
+        <div class="download-grid">
+          <div class="doc-card">
+            <h3>M.Tech Dissertation (Final &amp; Amended)</h3>
+            <p>Full VNIT Nagpur thesis covering Edge AI, FPGA prototyping, Q7.8 RTL design, and multi-PDK ASIC implementation.</p>
+            <div>
+              <a class="btn btn-primary" href="thesis/Rajarshi_Mondal_MT24MVD018_final.pdf">Final PDF</a>
+              <a class="btn" href="thesis/Rajarshi_Mondal_MT24MVD018_Amended.pdf">Amended PDF</a>
+              <a class="btn" href="thesis/Rajarshi_Mondal_MT24MVD018_final.docx">DOCX</a>
+            </div>
+          </div>
+          <div class="doc-card">
+            <h3>Defense &amp; Project Presentations</h3>
+            <p>Phase-II evaluation slides, FPGA cotton leaf disease decks, and Edge-AI / ASIC co-design presentations.</p>
+            <div>
+              <a class="btn btn-primary" href="presentations/Rajarshi_Mondal_MT24MVD18.pdf">Final Slides (PDF)</a>
+              <a class="btn" href="presentations/Cotton_Plant_Leaf_Disease_Detection_FPGA.pdf">FPGA Deck (PDF)</a>
+              <a class="btn" href="presentations/Edge_AI_CoDesign_Thesis_Presentation.pptx">Co-Design PPTX</a>
+            </div>
+          </div>
+          <div class="doc-card">
+            <h3>Synthesis &amp; Verification Reports</h3>
+            <p>OpenROAD 3-PDK layout metrics, Yosys rolled 429-cell report, cross-engine validation, and 166.5 GB OOM study.</p>
+            <div>
+              <a class="btn" href="reports/multi_pdk_report.md">Multi-PDK</a>
+              <a class="btn" href="reports/synthesizable_full_model_report.md">Rolled Synth</a>
+              <a class="btn" href="reports/unrolled_oom_postmortem.md">OOM Study</a>
+            </div>
+          </div>
+        </div>
+        <pre class="code-block">git clone https://github.com/MISTERNEGATIVE21/MTech-CNN-Plant-Health-Accelerator.git
+cd MTech-CNN-Plant-Health-Accelerator
+bash sim/industrial_tb/run_sim_industrial.sh   # Run rolled RTL scoreboard verification
+python3 sim/scripts/interface.py               # Run Verilator C++ batch validation</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Rajarshi Mondal (MT24MVD018) &bull; Centre for VLSI and Nanotechnology, VNIT Nagpur &bull; MIT License
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Silicon Layout Preview">
+    <div class="lightbox-inner">
+      <div style="text-align:right;margin-bottom:0.5rem;">
+        <button id="lightbox-close" class="btn" type="button">Close (Esc)</button>
+      </div>
+      <img id="lightbox-img" src="" alt="Silicon Layout Zoom" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
