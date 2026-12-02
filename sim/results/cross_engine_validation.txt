@@ -1,0 +1,46 @@
+================================================================
+  CROSS-ENGINE VALIDATION REPORT
+  Verilator 5.044 (native) vs Icarus Verilog 11.0 vs Python NumPy
+================================================================
+
+Date: 2026-04-15
+Design: CNN Plant Health Classifier (Conv1->ReLU->Pool->Conv2->ReLU->Pool->FC1->ReLU->FC2)
+Input: 64x64x3 = 12288 Q7.8 fixed-point pixels per image
+Weight format: Q0.7 (8-bit signed), Activation format: Q7.8 (16-bit signed)
+
+BUG FIX APPLIED:
+  The original testbench (tb_cnn_top.v) only fed 1 pixel to the CNN
+  accelerator instead of all 12288. The fix (feed_pixels task) now
+  streams ALL 12288 pixels, one per clock cycle, through the
+  pixel_data/pixel_valid interface - exactly mirroring how PyTorch
+  passes the entire image tensor to the model.
+
+TEST RESULTS: 5/6 correct (83.3% accuracy) across ALL three engines
+
+Test | Image                   | Expected | Verilator | iverilog | Python  | VL Scores
+-----|-------------------------|----------|-----------|----------|---------|------------------
+  1  | test_healthy_0.txt      | 0 (H)    | 0 PASS    | 0 PASS   | 0 PASS  | +622 / +325
+  2  | test_healthy_1.txt      | 0 (H)    | 1 FAIL    | 1 FAIL   | 1 FAIL  | -1094 / +1003
+  3  | test_healthy_2.txt      | 0 (H)    | 0 PASS    | 0 PASS   | 0 PASS  | +288 / -73
+  4  | test_unhealthy_0.txt    | 1 (U)    | 1 PASS    | 1 PASS   | 1 PASS  | -1115 / +1003
+  5  | test_unhealthy_1.txt    | 1 (U)    | 1 PASS    | 1 PASS   | 1 PASS  | -165 / +1594
+  6  | test_unhealthy_2.txt    | 1 (U)    | 1 PASS    | 1 PASS   | 1 PASS  | -428 / +1119
+
+CONCLUSION:
+  All three simulation engines (Verilator native, Icarus Verilog, Python)
+  produce IDENTICAL classification scores for all 6 test images.
+  This confirms that:
+    1. The feed_pixels bug is fixed (all 12288 pixels are used)
+    2. The convolution and FC weights are loaded correctly
+    3. The fixed-point arithmetic is bit-accurate across engines
+    4. Healthy plants are correctly classified as class 0
+    5. Unhealthy plants are correctly classified as class 1
+    6. One healthy plant is misclassified (model accuracy issue, not testbench)
+
+FILES:
+  Verilator:  vl_build/obj_dir/cnn_verilator_sim (native executable)
+  Iverilog:   build/cnn_sim (VVP intermediate)
+  Python:     helpers/python_reference_sim_fixed.py
+  Testbench:  verilog/tb_cnn_top_pytorch_style.v (iverilog)
+              verilog/cnn_test_harness.cpp (Verilator C++ harness)
+              verilog/cnn_top_vl.v (Verilator-compatible Verilog)

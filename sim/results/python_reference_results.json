@@ -1,0 +1,90 @@
+[
+  {
+    "file": "test_healthy_0.txt",
+    "class_name": "Healthy",
+    "expected": 0,
+    "predicted": 0,
+    "predicted_name": "Healthy",
+    "correct": true,
+    "confidence": 0.7613611051229845,
+    "fc2_healthy": 622,
+    "fc2_unhealthy": 325
+  },
+  {
+    "file": "test_healthy_1.txt",
+    "class_name": "Healthy",
+    "expected": 0,
+    "predicted": 0,
+    "predicted_name": "Healthy",
+    "correct": true,
+    "confidence": 0.8019358263310749,
+    "fc2_healthy": 698,
+    "fc2_unhealthy": 340
+  },
+  {
+    "file": "test_healthy_2.txt",
+    "class_name": "Healthy",
+    "expected": 0,
+    "predicted": 0,
+    "predicted_name": "Healthy",
+    "correct": true,
+    "confidence": 0.9853843298993641,
+    "fc2_healthy": 673,
+    "fc2_unhealthy": -405
+  },
+  {
+    "file": "test_healthy_3.txt",
+    "class_name": "Healthy",
+    "expected": 0,
+    "predicted": 0,
+    "predicted_name": "Healthy",
+    "correct": true,
+    "confidence": 0.8037905871912979,
+    "fc2_healthy": 288,
+    "fc2_unhealthy": -73
+  },
+  {
+    "file": "test_unhealthy_0.txt",
+    "class_name": "Unhealthy",
+    "expected": 1,
+    "predicted": 1,
+    "predicted_name": "Unhealthy",
+    "correct": true,
+    "confidence": 0.9997448586044049,
+    "fc2_healthy": -1115,
+    "fc2_unhealthy": 1003
+  },
+  {
+    "file": "test_unhealthy_1.txt",
+    "class_name": "Unhealthy",
+    "expected": 1,
+    "predicted": 1,
+    "predicted_name": "Unhealthy",
+    "correct": true,
+    "confidence": 0.8947894632969137,
+    "fc2_healthy": -421,
+    "fc2_unhealthy": 127
+  },
+  {
+    "file": "test_unhealthy_2.txt",
+    "class_name": "Unhealthy",
+    "expected": 1,
+    "predicted": 1,
+    "predicted_name": "Unhealthy",
+    "correct": true,
+    "confidence": 0.9999969464991426,
+    "fc2_healthy": -1226,
+    "fc2_unhealthy": 2025
+  },
+  {
+    "file": "test_unhealthy_3.txt",
+    "class_name": "Unhealthy",
+    "expected": 1,
+    "predicted": 1,
+    "predicted_name": "Unhealthy",
+    "correct": true,
+    "confidence": 0.997631125744773,
+    "fc2_healthy": -428,
+    "fc2_unhealthy": 1119
+  }
+]

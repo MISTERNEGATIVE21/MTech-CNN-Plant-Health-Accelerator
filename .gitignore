@@ -53,3 +53,7 @@ fpga/build/sim/tb_*
 fpga/build/sim/cnn_*
 *.o
 *.a
+sim/build/
+sim/industrial_tb/build/
+sim/vl_build/
+fpga/build/

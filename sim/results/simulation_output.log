@@ -1,0 +1,326 @@
+[CNN] Weights loaded from .mem files
+[CNN]   Conv1: 216 weights, 8 biases
+[CNN]   Conv2: 1152 weights, 16 biases
+[CNN]   FC1:   262144 weights, 64 biases
+[CNN]   FC2:   128 weights, 2 biases
+[CNN]   Conv1 weight[0] = 0xf5 (signed=-11)
+[CNN]   Conv1 weight[1] = 0xdd (signed=-35)
+[CNN]   FC2 weight[0]   = 0x01 (signed=1)
+[CNN]   FC2 bias[0]     = 0x0008 (signed=8)
+[CNN]   FC2 bias[1]     = 0xfff8 (signed=-8)
+VCD info: dumpfile cnn_simulation.vcd opened for output.
+================================================================
+[TB] CNN Inference Testbench - PYTORCH-STYLE (FIXED)
+[TB]
+[TB] How PyTorch loads images vs this testbench:
+[TB]   PyTorch: Image -> Resize(64) -> ToTensor() -> Normalize()
+[TB]   Verilog: .txt file -> $fscanf -> test_image[12288]
+[TB]
+[TB]   PyTorch: model(tensor) -> all 12288 values at once
+[TB]   Verilog: feed_pixels() -> stream 1 pixel/clock
+[TB]
+[TB] Image size: 64x64x3 = 12288 Q7.8 pixels
+[TB] Tests: 4 Healthy + 4 Unhealthy plant images
+================================================================
+[TB] Reset deasserted, DUT ready
+
+============================================================
+[TB] Test 1: Healthy (expected class 0)
+============================================================
+[TB] Loaded 12288 / 12288 pixels from ../sim_data/test_healthy_0.txt
+[TB]   Pixel[0..5] = -542, -542, -542, -542, -542, -542  (CHW: R00,R10,R20,R01,R11,R21)
+[CNN] Inference started - loading pixels...
+[TB] Pixel stream complete: 12288 pixels fed to DUT
+[CNN] All 12288 pixels loaded. Starting Conv1...
+[CNN] Computing Conv1 (3->8, 3x3)...
+[CNN] Conv1 done. Sample: conv1_out[0]=-300, conv1_out[100]=-183
+[CNN] Computing ReLU1 + MaxPool1 (2x2)...
+[CNN] ReLU1+Pool1 done. pool1_out[0]=0
+[CNN] Computing Conv2 (8->16, 3x3)...
+[CNN] Conv2 done. Sample: conv2_out[0]=-130
+[CNN] Computing ReLU2 + MaxPool2 (2x2)...
+[CNN] ReLU2+Pool2 done. pool2_out[0]=0
+[CNN] Computing FC1 (4096->64)...
+[CNN] FC1 done. fc1_out[0]=-492, fc1_out[1]=-1955
+[CNN] Computing ReLU3...
+[CNN] Computing FC2 (64->2)...
+[CNN] FC2 done.
+[CNN]   Score[0] (Healthy)   = 622
+[CNN]   Score[1] (Unhealthy) = 325
+[CNN] Prediction: Healthy (class 0)
+[CNN] Inference complete!
+[TB]   Inference complete in 9 cycles
+[TB]   ========================================
+[TB]   CLASSIFICATION RESULTS:
+[TB]     Score[0] (Healthy):   622  (float: 2.4297)
+[TB]     Score[1] (Unhealthy): 325  (float: 1.2695)
+[TB]     Predicted Class:      0 (  Healthy)
+[TB]     Confidence:           0x7000
+[TB]   ========================================
+[TB]   >>> PASS <<<
+
+============================================================
+[TB] Test 2: Healthy (expected class 0)
+============================================================
+[TB] Loaded 12288 / 12288 pixels from ../sim_data/test_healthy_1.txt
+[TB]   Pixel[0..5] = -542, -542, -542, -542, -542, -542  (CHW: R00,R10,R20,R01,R11,R21)
+[CNN] Inference started - loading pixels...
+[TB] Pixel stream complete: 12288 pixels fed to DUT
+[CNN] All 12288 pixels loaded. Starting Conv1...
+[CNN] Computing Conv1 (3->8, 3x3)...
+[CNN] Conv1 done. Sample: conv1_out[0]=-300, conv1_out[100]=89
+[CNN] Computing ReLU1 + MaxPool1 (2x2)...
+[CNN] ReLU1+Pool1 done. pool1_out[0]=0
+[CNN] Computing Conv2 (8->16, 3x3)...
+[CNN] Conv2 done. Sample: conv2_out[0]=-130
+[CNN] Computing ReLU2 + MaxPool2 (2x2)...
+[CNN] ReLU2+Pool2 done. pool2_out[0]=0
+[CNN] Computing FC1 (4096->64)...
+[CNN] FC1 done. fc1_out[0]=-1317, fc1_out[1]=-1344
+[CNN] Computing ReLU3...
+[CNN] Computing FC2 (64->2)...
+[CNN] FC2 done.
+[CNN]   Score[0] (Healthy)   = 698
+[CNN]   Score[1] (Unhealthy) = 340
+[CNN] Prediction: Healthy (class 0)
+[CNN] Inference complete!
+[TB]   Inference complete in 9 cycles
+[TB]   ========================================
+[TB]   CLASSIFICATION RESULTS:
+[TB]     Score[0] (Healthy):   698  (float: 2.7266)
+[TB]     Score[1] (Unhealthy): 340  (float: 1.3281)
+[TB]     Predicted Class:      0 (  Healthy)
+[TB]     Confidence:           0x7000
+[TB]   ========================================
+[TB]   >>> PASS <<<
+
+============================================================
+[TB] Test 3: Healthy (expected class 0)
+============================================================
+[TB] Loaded 12288 / 12288 pixels from ../sim_data/test_healthy_2.txt
+[TB]   Pixel[0..5] = -542, -542, -542, -542, -542, -542  (CHW: R00,R10,R20,R01,R11,R21)
+[CNN] Inference started - loading pixels...
+[TB] Pixel stream complete: 12288 pixels fed to DUT
+[CNN] All 12288 pixels loaded. Starting Conv1...
+[CNN] Computing Conv1 (3->8, 3x3)...
+[CNN] Conv1 done. Sample: conv1_out[0]=-300, conv1_out[100]=-369
+[CNN] Computing ReLU1 + MaxPool1 (2x2)...
+[CNN] ReLU1+Pool1 done. pool1_out[0]=0
+[CNN] Computing Conv2 (8->16, 3x3)...
+[CNN] Conv2 done. Sample: conv2_out[0]=-131
+[CNN] Computing ReLU2 + MaxPool2 (2x2)...
+[CNN] ReLU2+Pool2 done. pool2_out[0]=0
+[CNN] Computing FC1 (4096->64)...
+[CNN] FC1 done. fc1_out[0]=-2414, fc1_out[1]=-1598
+[CNN] Computing ReLU3...
+[CNN] Computing FC2 (64->2)...
+[CNN] FC2 done.
+[CNN]   Score[0] (Healthy)   = 673
+[CNN]   Score[1] (Unhealthy) = -405
+[CNN] Prediction: Healthy (class 0)
+[CNN] Inference complete!
+[TB]   Inference complete in 9 cycles
+[TB]   ========================================
+[TB]   CLASSIFICATION RESULTS:
+[TB]     Score[0] (Healthy):   673  (float: 2.6289)
+[TB]     Score[1] (Unhealthy): -405  (float: -1.5820)
+[TB]     Predicted Class:      0 (  Healthy)
+[TB]     Confidence:           0x7000
+[TB]   ========================================
+[TB]   >>> PASS <<<
+
+============================================================
+[TB] Test 4: Healthy (expected class 0)
+============================================================
+[TB] Loaded 12288 / 12288 pixels from ../sim_data/test_healthy_3.txt
+[TB]   Pixel[0..5] = -542, -542, -542, -542, -542, -542  (CHW: R00,R10,R20,R01,R11,R21)
+[CNN] Inference started - loading pixels...
+[TB] Pixel stream complete: 12288 pixels fed to DUT
+[CNN] All 12288 pixels loaded. Starting Conv1...
+[CNN] Computing Conv1 (3->8, 3x3)...
+[CNN] Conv1 done. Sample: conv1_out[0]=-300, conv1_out[100]=-247
+[CNN] Computing ReLU1 + MaxPool1 (2x2)...
+[CNN] ReLU1+Pool1 done. pool1_out[0]=0
+[CNN] Computing Conv2 (8->16, 3x3)...
+[CNN] Conv2 done. Sample: conv2_out[0]=-130
+[CNN] Computing ReLU2 + MaxPool2 (2x2)...
+[CNN] ReLU2+Pool2 done. pool2_out[0]=0
+[CNN] Computing FC1 (4096->64)...
+[CNN] FC1 done. fc1_out[0]=-1613, fc1_out[1]=-1363
+[CNN] Computing ReLU3...
+[CNN] Computing FC2 (64->2)...
+[CNN] FC2 done.
+[CNN]   Score[0] (Healthy)   = 288
+[CNN]   Score[1] (Unhealthy) = -73
+[CNN] Prediction: Healthy (class 0)
+[CNN] Inference complete!
+[TB]   Inference complete in 9 cycles
+[TB]   ========================================
+[TB]   CLASSIFICATION RESULTS:
+[TB]     Score[0] (Healthy):   288  (float: 1.1250)
+[TB]     Score[1] (Unhealthy): -73  (float: -0.2852)
+[TB]     Predicted Class:      0 (  Healthy)
+[TB]     Confidence:           0x7000
+[TB]   ========================================
+[TB]   >>> PASS <<<
+
+============================================================
+[TB] Test 5: Unhealthy (expected class 1)
+============================================================
+[TB] Loaded 12288 / 12288 pixels from ../sim_data/test_unhealthy_0.txt
+[TB]   Pixel[0..5] = -542, -542, -542, -542, -542, -542  (CHW: R00,R10,R20,R01,R11,R21)
+[CNN] Inference started - loading pixels...
+[TB] Pixel stream complete: 12288 pixels fed to DUT
+[CNN] All 12288 pixels loaded. Starting Conv1...
+[CNN] Computing Conv1 (3->8, 3x3)...
+[CNN] Conv1 done. Sample: conv1_out[0]=-300, conv1_out[100]=-375
+[CNN] Computing ReLU1 + MaxPool1 (2x2)...
+[CNN] ReLU1+Pool1 done. pool1_out[0]=0
+[CNN] Computing Conv2 (8->16, 3x3)...
+[CNN] Conv2 done. Sample: conv2_out[0]=-130
+[CNN] Computing ReLU2 + MaxPool2 (2x2)...
+[CNN] ReLU2+Pool2 done. pool2_out[0]=0
+[CNN] Computing FC1 (4096->64)...
+[CNN] FC1 done. fc1_out[0]=-1302, fc1_out[1]=-1121
+[CNN] Computing ReLU3...
+[CNN] Computing FC2 (64->2)...
+[CNN] FC2 done.
+[CNN]   Score[0] (Healthy)   = -1115
+[CNN]   Score[1] (Unhealthy) = 1003
+[CNN] Prediction: Unhealthy (class 1)
+[CNN] Inference complete!
+[TB]   Inference complete in 9 cycles
+[TB]   ========================================
+[TB]   CLASSIFICATION RESULTS:
+[TB]     Score[0] (Healthy):   -1115  (float: -4.3555)
+[TB]     Score[1] (Unhealthy): 1003  (float: 3.9180)
+[TB]     Predicted Class:      1 (Unhealthy)
+[TB]     Confidence:           0x7000
+[TB]   ========================================
+[TB]   >>> PASS <<<
+
+============================================================
+[TB] Test 6: Unhealthy (expected class 1)
+============================================================
+[TB] Loaded 12288 / 12288 pixels from ../sim_data/test_unhealthy_1.txt
+[TB]   Pixel[0..5] = -542, -542, -542, -542, -542, -542  (CHW: R00,R10,R20,R01,R11,R21)
+[CNN] Inference started - loading pixels...
+[TB] Pixel stream complete: 12288 pixels fed to DUT
+[CNN] All 12288 pixels loaded. Starting Conv1...
+[CNN] Computing Conv1 (3->8, 3x3)...
+[CNN] Conv1 done. Sample: conv1_out[0]=-300, conv1_out[100]=-243
+[CNN] Computing ReLU1 + MaxPool1 (2x2)...
+[CNN] ReLU1+Pool1 done. pool1_out[0]=0
+[CNN] Computing Conv2 (8->16, 3x3)...
+[CNN] Conv2 done. Sample: conv2_out[0]=-130
+[CNN] Computing ReLU2 + MaxPool2 (2x2)...
+[CNN] ReLU2+Pool2 done. pool2_out[0]=0
+[CNN] Computing FC1 (4096->64)...
+[CNN] FC1 done. fc1_out[0]=-1821, fc1_out[1]=-997
+[CNN] Computing ReLU3...
+[CNN] Computing FC2 (64->2)...
+[CNN] FC2 done.
+[CNN]   Score[0] (Healthy)   = -421
+[CNN]   Score[1] (Unhealthy) = 127
+[CNN] Prediction: Unhealthy (class 1)
+[CNN] Inference complete!
+[TB]   Inference complete in 9 cycles
+[TB]   ========================================
+[TB]   CLASSIFICATION RESULTS:
+[TB]     Score[0] (Healthy):   -421  (float: -1.6445)
+[TB]     Score[1] (Unhealthy): 127  (float: 0.4961)
+[TB]     Predicted Class:      1 (Unhealthy)
+[TB]     Confidence:           0x7000
+[TB]   ========================================
+[TB]   >>> PASS <<<
+
+============================================================
+[TB] Test 7: Unhealthy (expected class 1)
+============================================================
+[TB] Loaded 12288 / 12288 pixels from ../sim_data/test_unhealthy_2.txt
+[TB]   Pixel[0..5] = -542, -542, -542, -542, -542, -542  (CHW: R00,R10,R20,R01,R11,R21)
+[CNN] Inference started - loading pixels...
+[TB] Pixel stream complete: 12288 pixels fed to DUT
+[CNN] All 12288 pixels loaded. Starting Conv1...
+[CNN] Computing Conv1 (3->8, 3x3)...
+[CNN] Conv1 done. Sample: conv1_out[0]=-300, conv1_out[100]=-240
+[CNN] Computing ReLU1 + MaxPool1 (2x2)...
+[CNN] ReLU1+Pool1 done. pool1_out[0]=0
+[CNN] Computing Conv2 (8->16, 3x3)...
+[CNN] Conv2 done. Sample: conv2_out[0]=-130
+[CNN] Computing ReLU2 + MaxPool2 (2x2)...
+[CNN] ReLU2+Pool2 done. pool2_out[0]=0
+[CNN] Computing FC1 (4096->64)...
+[CNN] FC1 done. fc1_out[0]=-1544, fc1_out[1]=-846
+[CNN] Computing ReLU3...
+[CNN] Computing FC2 (64->2)...
+[CNN] FC2 done.
+[CNN]   Score[0] (Healthy)   = -1226
+[CNN]   Score[1] (Unhealthy) = 2025
+[CNN] Prediction: Unhealthy (class 1)
+[CNN] Inference complete!
+[TB]   Inference complete in 9 cycles
+[TB]   ========================================
+[TB]   CLASSIFICATION RESULTS:
+[TB]     Score[0] (Healthy):   -1226  (float: -4.7891)
+[TB]     Score[1] (Unhealthy): 2025  (float: 7.9102)
+[TB]     Predicted Class:      1 (Unhealthy)
+[TB]     Confidence:           0x7000
+[TB]   ========================================
+[TB]   >>> PASS <<<
+
+============================================================
+[TB] Test 8: Unhealthy (expected class 1)
+============================================================
+[TB] Loaded 12288 / 12288 pixels from ../sim_data/test_unhealthy_3.txt
+[TB]   Pixel[0..5] = -542, -542, -542, -542, -542, -542  (CHW: R00,R10,R20,R01,R11,R21)
+[CNN] Inference started - loading pixels...
+[TB] Pixel stream complete: 12288 pixels fed to DUT
+[CNN] All 12288 pixels loaded. Starting Conv1...
+[CNN] Computing Conv1 (3->8, 3x3)...
+[CNN] Conv1 done. Sample: conv1_out[0]=-300, conv1_out[100]=-405
+[CNN] Computing ReLU1 + MaxPool1 (2x2)...
+[CNN] ReLU1+Pool1 done. pool1_out[0]=0
+[CNN] Computing Conv2 (8->16, 3x3)...
+[CNN] Conv2 done. Sample: conv2_out[0]=-130
+[CNN] Computing ReLU2 + MaxPool2 (2x2)...
+[CNN] ReLU2+Pool2 done. pool2_out[0]=0
+[CNN] Computing FC1 (4096->64)...
+[CNN] FC1 done. fc1_out[0]=-1556, fc1_out[1]=-960
+[CNN] Computing ReLU3...
+[CNN] Computing FC2 (64->2)...
+[CNN] FC2 done.
+[CNN]   Score[0] (Healthy)   = -428
+[CNN]   Score[1] (Unhealthy) = 1119
+[CNN] Prediction: Unhealthy (class 1)
+[CNN] Inference complete!
+[TB]   Inference complete in 9 cycles
+[TB]   ========================================
+[TB]   CLASSIFICATION RESULTS:
+[TB]     Score[0] (Healthy):   -428  (float: -1.6719)
+[TB]     Score[1] (Unhealthy): 1119  (float: 4.3711)
+[TB]     Predicted Class:      1 (Unhealthy)
+[TB]     Confidence:           0x7000
+[TB]   ========================================
+[TB]   >>> PASS <<<
+
+================================================================
+[TB] FINAL TEST SUMMARY: 8 / 8 passed
+----------------------------------------------------------------
+  Test 1: Healthy     expected=0 got=0       cycles=9  PASS
+  Test 2: Healthy     expected=0 got=0       cycles=9  PASS
+  Test 3: Healthy     expected=0 got=0       cycles=9  PASS
+  Test 4: Healthy     expected=0 got=0       cycles=9  PASS
+  Test 5: Unhealthy   expected=1 got=1       cycles=9  PASS
+  Test 6: Unhealthy   expected=1 got=1       cycles=9  PASS
+  Test 7: Unhealthy   expected=1 got=1       cycles=9  PASS
+  Test 8: Unhealthy   expected=1 got=1       cycles=9  PASS
+================================================================
+
+[TB] SCORE ANALYSIS:
+[TB]   If most healthy plants get class=0 and unhealthy get class=1,
+[TB]   the convolution and FC weights are working correctly.
+[TB]   If all tests give the SAME class, the model may need retraining
+[TB]   or the weights may not have been loaded properly.
+
+sim/verilog_tb/tb_cnn_top_pytorch_style.v:457: $finish called at 986145000 (1ps)

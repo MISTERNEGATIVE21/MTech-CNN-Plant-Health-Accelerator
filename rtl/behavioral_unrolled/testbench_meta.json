@@ -1,0 +1,33 @@
+{
+  "classes": [
+    {
+      "name": "Healthy",
+      "label": 0,
+      "image_count": 91
+    },
+    {
+      "name": "Unhealthy",
+      "label": 1,
+      "image_count": 182
+    }
+  ],
+  "test_images": [
+    {
+      "class_name": "Healthy",
+      "label": 0,
+      "file": "test_healthy_0.txt",
+      "path": "sim/test_data/sim_data/test_healthy_0.txt",
+      "pixels": 12288
+    },
+    {
+      "class_name": "Unhealthy",
+      "label": 1,
+      "file": "test_unhealthy_0.txt",
+      "path": "sim/test_data/sim_data/test_unhealthy_0.txt",
+      "pixels": 12288
+    }
+  ],
+  "img_size": 64,
+  "total_pixels": 12288,
+  "data_width": 16
+}

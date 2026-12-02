@@ -1,0 +1,240 @@
+{
+  "classes": [
+    {
+      "name": "Healthy",
+      "label": 0,
+      "image_count": 91
+    },
+    {
+      "name": "Unhealthy",
+      "label": 1,
+      "image_count": 182
+    }
+  ],
+  "test_images": [
+    {
+      "class_name": "Healthy",
+      "label": 0,
+      "file": "test_healthy_0.txt",
+      "path": "sim/test_data/sim_data/test_healthy_0.txt",
+      "source_image": "HealthyLeaf(100).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 469,
+      "mean_val": -228.23746744791666
+    },
+    {
+      "class_name": "Healthy",
+      "label": 0,
+      "file": "test_healthy_1.txt",
+      "path": "sim/test_data/sim_data/test_healthy_1.txt",
+      "source_image": "HealthyLeaf(117).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 469,
+      "mean_val": -188.15445963541666
+    },
+    {
+      "class_name": "Healthy",
+      "label": 0,
+      "file": "test_healthy_2.txt",
+      "path": "sim/test_data/sim_data/test_healthy_2.txt",
+      "source_image": "HealthyLeaf(133).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 496,
+      "mean_val": -264.432861328125
+    },
+    {
+      "class_name": "Healthy",
+      "label": 0,
+      "file": "test_healthy_3.txt",
+      "path": "sim/test_data/sim_data/test_healthy_3.txt",
+      "source_image": "HealthyLeaf(146).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 537,
+      "mean_val": -186.91829427083334
+    },
+    {
+      "class_name": "Healthy",
+      "label": 0,
+      "file": "test_healthy_4.txt",
+      "path": "sim/test_data/sim_data/test_healthy_4.txt",
+      "source_image": "HealthyLeaf(44).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 546,
+      "mean_val": -84.20987955729167
+    },
+    {
+      "class_name": "Healthy",
+      "label": 0,
+      "file": "test_healthy_5.txt",
+      "path": "sim/test_data/sim_data/test_healthy_5.txt",
+      "source_image": "HealthyLeaf(58).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 447,
+      "mean_val": -90.96549479166667
+    },
+    {
+      "class_name": "Healthy",
+      "label": 0,
+      "file": "test_healthy_6.txt",
+      "path": "sim/test_data/sim_data/test_healthy_6.txt",
+      "source_image": "HealthyLeaf(69).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 537,
+      "mean_val": -130.67757161458334
+    },
+    {
+      "class_name": "Healthy",
+      "label": 0,
+      "file": "test_healthy_7.txt",
+      "path": "sim/test_data/sim_data/test_healthy_7.txt",
+      "source_image": "HealthyLeaf(79).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 537,
+      "mean_val": -159.08610026041666
+    },
+    {
+      "class_name": "Healthy",
+      "label": 0,
+      "file": "test_healthy_8.txt",
+      "path": "sim/test_data/sim_data/test_healthy_8.txt",
+      "source_image": "HealthyLeaf(89).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 537,
+      "mean_val": -175.79361979166666
+    },
+    {
+      "class_name": "Healthy",
+      "label": 0,
+      "file": "test_healthy_9.txt",
+      "path": "sim/test_data/sim_data/test_healthy_9.txt",
+      "source_image": "HealthyLeaf(99).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 546,
+      "mean_val": -206.790283203125
+    },
+    {
+      "class_name": "Unhealthy",
+      "label": 1,
+      "file": "test_unhealthy_0.txt",
+      "path": "sim/test_data/sim_data/test_unhealthy_0.txt",
+      "source_image": "C(58)1.jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 590,
+      "mean_val": -56.864339192708336
+    },
+    {
+      "class_name": "Unhealthy",
+      "label": 1,
+      "file": "test_unhealthy_1.txt",
+      "path": "sim/test_data/sim_data/test_unhealthy_1.txt",
+      "source_image": "CI(2042).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 348,
+      "mean_val": -275.076904296875
+    },
+    {
+      "class_name": "Unhealthy",
+      "label": 1,
+      "file": "test_unhealthy_2.txt",
+      "path": "sim/test_data/sim_data/test_unhealthy_2.txt",
+      "source_image": "Cer__TLS__PM(9).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 581,
+      "mean_val": -322.98583984375
+    },
+    {
+      "class_name": "Unhealthy",
+      "label": 1,
+      "file": "test_unhealthy_3.txt",
+      "path": "sim/test_data/sim_data/test_unhealthy_3.txt",
+      "source_image": "GD(100).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 572,
+      "mean_val": -70.20084635416667
+    },
+    {
+      "class_name": "Unhealthy",
+      "label": 1,
+      "file": "test_unhealthy_4.txt",
+      "path": "sim/test_data/sim_data/test_unhealthy_4.txt",
+      "source_image": "GD(35).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 326,
+      "mean_val": -273.4108072916667
+    },
+    {
+      "class_name": "Unhealthy",
+      "label": 1,
+      "file": "test_unhealthy_5.txt",
+      "path": "sim/test_data/sim_data/test_unhealthy_5.txt",
+      "source_image": "GM(5).jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 671,
+      "mean_val": -165.26041666666666
+    },
+    {
+      "class_name": "Unhealthy",
+      "label": 1,
+      "file": "test_unhealthy_6.txt",
+      "path": "sim/test_data/sim_data/test_unhealthy_6.txt",
+      "source_image": "II(100)1.jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 519,
+      "mean_val": -152.30875651041666
+    },
+    {
+      "class_name": "Unhealthy",
+      "label": 1,
+      "file": "test_unhealthy_7.txt",
+      "path": "sim/test_data/sim_data/test_unhealthy_7.txt",
+      "source_image": "II(81)1.jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 523,
+      "mean_val": -106.058349609375
+    },
+    {
+      "class_name": "Unhealthy",
+      "label": 1,
+      "file": "test_unhealthy_8.txt",
+      "path": "sim/test_data/sim_data/test_unhealthy_8.txt",
+      "source_image": "IMG(287)1.jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 451,
+      "mean_val": -63.314615885416664
+    },
+    {
+      "class_name": "Unhealthy",
+      "label": 1,
+      "file": "test_unhealthy_9.txt",
+      "path": "sim/test_data/sim_data/test_unhealthy_9.txt",
+      "source_image": "V(45)1.jpg",
+      "pixels": 12288,
+      "min_val": -542,
+      "max_val": 479,
+      "mean_val": -148.673095703125
+    }
+  ],
+  "img_size": 64,
+  "total_pixels": 12288,
+  "quantization": "Q7.8 (16-bit signed, 8 fractional bits)",
+  "normalization": "ImageNet (mean=[0.485,0.456,0.406], std=[0.229,0.224,0.225])"
+}

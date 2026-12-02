@@ -1,0 +1,8 @@
+read_verilog -sv -nomem2reg rtl/synthesizable_rolled/cnn_full_synth.v
+read_verilog -sv -nomem2reg rtl/synthesizable_rolled/fc1_weight_rom.v
+hierarchy -top cnn_full_synth
+proc
+opt
+memory -nomap
+opt_clean -purge
+stat

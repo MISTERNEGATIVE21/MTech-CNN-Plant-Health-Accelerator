@@ -1,0 +1,242 @@
+{
+  "timestamp": "20260414_211446",
+  "engine": "verilator",
+  "total_tests": 20,
+  "passed": 16,
+  "failed": 4,
+  "timeouts": 0,
+  "overall_accuracy": 80.0,
+  "healthy_accuracy": 70.0,
+  "unhealthy_accuracy": 90.0,
+  "confusion_matrix": {
+    "TP": 9,
+    "TN": 7,
+    "FP": 3,
+    "FN": 1
+  },
+  "precision": 0.75,
+  "recall": 0.9,
+  "f1_score": 0.8181818181818182,
+  "per_test": [
+    {
+      "test_num": 1,
+      "class_name": "Healthy",
+      "expected_class": 0,
+      "predicted_class": 0,
+      "score_0": 622,
+      "score_1": 325,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 2,
+      "class_name": "Healthy",
+      "expected_class": 0,
+      "predicted_class": 1,
+      "score_0": 927,
+      "score_1": 1317,
+      "cycles": 9,
+      "passed": false,
+      "timed_out": false
+    },
+    {
+      "test_num": 3,
+      "class_name": "Healthy",
+      "expected_class": 0,
+      "predicted_class": 0,
+      "score_0": 176,
+      "score_1": -220,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 4,
+      "class_name": "Healthy",
+      "expected_class": 0,
+      "predicted_class": 0,
+      "score_0": 698,
+      "score_1": 340,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 5,
+      "class_name": "Healthy",
+      "expected_class": 0,
+      "predicted_class": 1,
+      "score_0": -408,
+      "score_1": -292,
+      "cycles": 9,
+      "passed": false,
+      "timed_out": false
+    },
+    {
+      "test_num": 6,
+      "class_name": "Healthy",
+      "expected_class": 0,
+      "predicted_class": 0,
+      "score_0": 329,
+      "score_1": -480,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 7,
+      "class_name": "Healthy",
+      "expected_class": 0,
+      "predicted_class": 0,
+      "score_0": 673,
+      "score_1": -405,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 8,
+      "class_name": "Healthy",
+      "expected_class": 0,
+      "predicted_class": 1,
+      "score_0": 505,
+      "score_1": 864,
+      "cycles": 9,
+      "passed": false,
+      "timed_out": false
+    },
+    {
+      "test_num": 9,
+      "class_name": "Healthy",
+      "expected_class": 0,
+      "predicted_class": 0,
+      "score_0": 1042,
+      "score_1": 1004,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 10,
+      "class_name": "Healthy",
+      "expected_class": 0,
+      "predicted_class": 0,
+      "score_0": 288,
+      "score_1": -73,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 11,
+      "class_name": "Unhealthy",
+      "expected_class": 1,
+      "predicted_class": 1,
+      "score_0": -1115,
+      "score_1": 1003,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 12,
+      "class_name": "Unhealthy",
+      "expected_class": 1,
+      "predicted_class": 1,
+      "score_0": 25,
+      "score_1": 153,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 13,
+      "class_name": "Unhealthy",
+      "expected_class": 1,
+      "predicted_class": 1,
+      "score_0": -152,
+      "score_1": 2371,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 14,
+      "class_name": "Unhealthy",
+      "expected_class": 1,
+      "predicted_class": 1,
+      "score_0": -421,
+      "score_1": 127,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 15,
+      "class_name": "Unhealthy",
+      "expected_class": 1,
+      "predicted_class": 1,
+      "score_0": -1022,
+      "score_1": 2079,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 16,
+      "class_name": "Unhealthy",
+      "expected_class": 1,
+      "predicted_class": 1,
+      "score_0": -1346,
+      "score_1": 1292,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 17,
+      "class_name": "Unhealthy",
+      "expected_class": 1,
+      "predicted_class": 1,
+      "score_0": -1226,
+      "score_1": 2025,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 18,
+      "class_name": "Unhealthy",
+      "expected_class": 1,
+      "predicted_class": 1,
+      "score_0": -205,
+      "score_1": 1100,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "test_num": 19,
+      "class_name": "Unhealthy",
+      "expected_class": 1,
+      "predicted_class": 0,
+      "score_0": 229,
+      "score_1": -536,
+      "cycles": 9,
+      "passed": false,
+      "timed_out": false
+    },
+    {
+      "test_num": 20,
+      "class_name": "Unhealthy",
+      "expected_class": 1,
+      "predicted_class": 1,
+      "score_0": -428,
+      "score_1": 1119,
+      "cycles": 9,
+      "passed": true,
+      "timed_out": false
+    }
+  ]
+}

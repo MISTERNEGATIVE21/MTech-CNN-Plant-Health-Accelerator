@@ -1,0 +1,72 @@
+{
+  "model_info": {
+    "qat": true,
+    "val_accuracy": 89.28571428571429,
+    "class_names": [
+      "Healthy",
+      "Unhealthy"
+    ]
+  },
+  "quantization": {
+    "weight_bits": 8,
+    "weight_frac_bits": 7,
+    "weight_scale": 128,
+    "act_bits": 16,
+    "act_frac_bits": 8,
+    "act_scale": 256
+  },
+  "layers": {
+    "conv1": {
+      "type": "conv2d",
+      "in_channels": 3,
+      "out_channels": 8,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1,
+      "input_h": 64,
+      "input_w": 64,
+      "weight_file": "conv1_weights.hex",
+      "bias_file": "conv1_biases.hex",
+      "weight_count": 216,
+      "bias_count": 8
+    },
+    "conv2": {
+      "type": "conv2d",
+      "in_channels": 8,
+      "out_channels": 16,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1,
+      "input_h": 32,
+      "input_w": 32,
+      "weight_file": "conv2_weights.hex",
+      "bias_file": "conv2_biases.hex",
+      "weight_count": 1152,
+      "bias_count": 16
+    },
+    "fc1": {
+      "type": "linear",
+      "in_features": 4096,
+      "out_features": 64,
+      "weight_file": "fc1_weights.hex",
+      "bias_file": "fc1_biases.hex",
+      "weight_count": 262144,
+      "bias_count": 64
+    },
+    "fc2": {
+      "type": "linear",
+      "in_features": 64,
+      "out_features": 2,
+      "weight_file": "fc2_weights.hex",
+      "bias_file": "fc2_biases.hex",
+      "weight_count": 128,
+      "bias_count": 2
+    },
+    "sigmoid_lut": {
+      "file": "sigmoid_lut.hex",
+      "size": 256,
+      "input_bits": 8,
+      "description": "Sigmoid look-up table: input -8..+8 -> output 0..1 (Q1.15)"
+    }
+  }
+}
